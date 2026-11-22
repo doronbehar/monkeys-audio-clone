@@ -84,8 +84,10 @@ APE::CSmartPtr<APE::IAPEDecompress> CAPEWinampPlugin::s_spAPEDecompressExtendedF
 HANDLE CAPEWinampPlugin::s_hTimer = APE_NULL;
 CCriticalSection & CAPEWinampPlugin::GetLock()
 {
-    static CCriticalSection s_Lock;
-    return s_Lock;
+    static CCriticalSection * s_pLock = APE_NULL;
+    if (s_pLock == APE_NULL)
+        s_pLock = new CCriticalSection;
+    return *s_pLock;
 }
 
 /**************************************************************************************************

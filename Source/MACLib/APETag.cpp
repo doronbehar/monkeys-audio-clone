@@ -299,10 +299,15 @@ int CAPETag::Analyze()
         snprintf(cTrack, 16, "%d", ID3Tag.Track);
         SetFieldString(APE_TAG_FIELD_TRACK, cTrack, false);
 
-        if ((ID3Tag.Genre == CAPETag::s_nID3GenreUndefined) || (ID3Tag.Genre >= CAPETag::s_nID3GenreCount))
+        if ((ID3Tag.Genre == CAPETag::s_nID3GenreUndefined) ||
+            (static_cast<size_t>(ID3Tag.Genre) >= CAPETag::s_nID3GenreCount))
+        {
             SetFieldString(APE_TAG_FIELD_GENRE, APE_TAG_GENRE_UNDEFINED);
+        }
         else
+        {
             SetFieldString(APE_TAG_FIELD_GENRE, CAPETag::s_aryID3GenreNames[ID3Tag.Genre]);
+        }
     }
 
     // try loading the APE tag

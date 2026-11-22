@@ -132,7 +132,7 @@ Version
 #include "Version.h"
 
 // year in the copyright strings
-#define APE_YEAR 2026
+#define APE_YEAR 2027
 
 // used to make strings from numbers
 #define APE_STRINGIZE2(s) #s

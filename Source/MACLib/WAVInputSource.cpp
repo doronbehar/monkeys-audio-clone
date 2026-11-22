@@ -1111,7 +1111,7 @@ int CW64InputSource::AnalyzeSource()
         {
             // for now, we only need to process these two chunks besides 'fmt ' chunk above -
             // "data", and "id3 "/"tag "
-            while (1)
+            while (true)
             {
                 // read chunks one by one
                 W64ChunkHeader Header;

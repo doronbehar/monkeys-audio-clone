@@ -4,7 +4,7 @@ MAC Console Frontend (MAC.exe)
 Pretty simple and straightforward console front end.
 **************************************************************************************************/
 #include "Console.h"
-#include <stdio.h>
+#include <cstdio>
 #include "GlobalFunctions.h"
 #include "MACLib.h"
 #include "APETag.h"
@@ -30,10 +30,13 @@ using namespace APE;
 #define APE_MODE_UNDEFINED              (-1)
 
 // global variables (we get Clang warnings if the variable is just global, but this works around that)
+// then if we make the variable static we get warnings during XP compile so we use a pointer
 static CAPEDuration & GetProcessingDuration()
 {
-    static CAPEDuration s_ProcessingDuration;
-    return s_ProcessingDuration;
+    static CAPEDuration * s_pProcessingDuration = APE_NULL;
+    if (s_pProcessingDuration == APE_NULL)
+        s_pProcessingDuration = new CAPEDuration;
+    return *s_pProcessingDuration;
 }
 
 /**************************************************************************************************
@@ -708,9 +711,10 @@ int _tmain(int argc, TCHAR * argv[])
             nRetVal = Tag(spOutputFilename, spTagSwitch);
         }
     }
-    else
-#endif
+    else if (nMode == APE_MODE_DECOMPRESS)
+#else
     if (nMode == APE_MODE_DECOMPRESS)
+#endif
     {
         fwprintf(stderr, L"Decompressing...\n");
 
