@@ -72,7 +72,9 @@ Global includes
 #include <stdint.h>
 #include <stdlib.h>
 #include <memory.h>
-#include <stdio.h>
+#ifndef RC_INVOKED
+    #include <stdio.h>
+#endif
 #include <math.h>
 
 #if defined(PLATFORM_WINDOWS)
