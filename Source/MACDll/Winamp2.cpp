@@ -349,7 +349,7 @@ DWORD WINAPI __stdcall CAPEWinampPlugin::DecodeThread(void * pbKillSwitch)
             {
                 // get the data
                 if (s_spAPEDecompressPlay->GetData(spSampleBuffer, 576, &nBlocksDecoded, APE_NULL) != APE_ERROR_SUCCESS)
-                    throw(static_cast<intn>(APE_ERROR_UNDEFINED));
+                    APE_THROW(APE_ERROR_UNDEFINED);
             }
             catch(...)
             {

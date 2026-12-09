@@ -376,7 +376,7 @@ static int Tag(const str_utfn * pFilename, const str_utfn * pTagString)
     try
     {
         spAPEDecompress.Assign(CreateIAPEDecompress(pFilename, &nFunctionRetVal, false, true, false));
-        if (spAPEDecompress == APE_NULL || nFunctionRetVal != APE_ERROR_SUCCESS) throw(static_cast<intn>(nFunctionRetVal));
+        if (spAPEDecompress == APE_NULL || nFunctionRetVal != APE_ERROR_SUCCESS) APE_THROW(nFunctionRetVal);
 
         // get the input format
         APE::IAPETag * pTag = APE_NULL;
@@ -470,7 +470,7 @@ static int RemoveTags(const str_utfn * pFilename)
     try
     {
         spAPEDecompress.Assign(CreateIAPEDecompress(pFilename, &nFunctionRetVal, false, true, false));
-        if (spAPEDecompress == APE_NULL || nFunctionRetVal != APE_ERROR_SUCCESS) throw(static_cast<intn>(nFunctionRetVal));
+        if (spAPEDecompress == APE_NULL || nFunctionRetVal != APE_ERROR_SUCCESS) APE_THROW(nFunctionRetVal);
 
         // get the input format
         APE::IAPETag * pTag = spAPEDecompress->GetTag();
@@ -504,12 +504,12 @@ static int ConvertTagsToLegacy(const str_utfn * pFilename)
     try
     {
         spAPEDecompress.Assign(CreateIAPEDecompress(pFilename, &nFunctionRetVal, false, true, false));
-        if (spAPEDecompress == APE_NULL || nFunctionRetVal != APE_ERROR_SUCCESS) throw(static_cast<intn>(nFunctionRetVal));
+        if (spAPEDecompress == APE_NULL || nFunctionRetVal != APE_ERROR_SUCCESS) APE_THROW(nFunctionRetVal);
 
         // get the input format
         APE::IAPETag * pTag = spAPEDecompress->GetTag();
         if (pTag == APE_NULL)
-            throw(static_cast<intn>(APE_ERROR_UNDEFINED));
+            APE_THROW(APE_ERROR_UNDEFINED);
 
         if (pTag->GetHasID3Tag())
         {
@@ -543,12 +543,12 @@ static int TagDump(const str_utfn * pFilename)
     try
     {
         spAPEDecompress.Assign(CreateIAPEDecompress(pFilename, &nFunctionRetVal, false, true, false));
-        if (spAPEDecompress == APE_NULL || nFunctionRetVal != APE_ERROR_SUCCESS) throw(static_cast<intn>(nFunctionRetVal));
+        if (spAPEDecompress == APE_NULL || nFunctionRetVal != APE_ERROR_SUCCESS) APE_THROW(nFunctionRetVal);
 
         // get the input format
         APE::IAPETag * pTag = spAPEDecompress->GetTag();
         if (pTag == APE_NULL)
-            throw(static_cast<intn>(APE_ERROR_UNDEFINED));
+            APE_THROW(APE_ERROR_UNDEFINED);
 
         // dump tag
         str_utfn cTag[4096];

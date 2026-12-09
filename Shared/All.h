@@ -358,7 +358,7 @@ GUID (binary compatible with Windows definition, but custom for better cross pla
 **************************************************************************************************/
 namespace APE
 {
-    struct APE_GUID 
+    struct APE_GUID
     {
         uint32 Data1;
         uint16 Data2;
@@ -435,6 +435,7 @@ Macros
 #define APE_RETURN_VALUE_ON_ERROR(FUNCTION, VALUE) { int nFunctionResult = FUNCTION; if (nFunctionResult != 0) { return VALUE; } }
 #define APE_RETURN_ON_EXCEPTION(CODE, VALUE) { try { CODE } catch(...) { return VALUE; } }
 
+#define APE_THROW(CODE) throw(static_cast<intn>(CODE))
 #define APE_THROW_ON_ERROR(CODE) { const intn nThrowResult = static_cast<intn> (CODE); if (nThrowResult != 0) throw(nThrowResult); }
 
 #define APE_EXPAND_8_TIMES(CODE) CODE CODE CODE CODE CODE CODE CODE CODE
