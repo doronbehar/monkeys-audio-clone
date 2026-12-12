@@ -3,7 +3,7 @@
 /* build batch file */
 /*
 #ifdef APE_BATCH_FILE_VERSION
-Set _MAV=1360
+Set _MAV=1361
 #endif
 */
 
@@ -11,7 +11,7 @@ Set _MAV=1360
 #define APE_VERSION_MAJOR 13
 
 /* build version number */
-#define APE_VERSION_REVISION 60
+#define APE_VERSION_REVISION 61
 
 /* library interface version, update this whenever the signature of an exported function changes */
 #define APE_INTERFACE_VERSION 17

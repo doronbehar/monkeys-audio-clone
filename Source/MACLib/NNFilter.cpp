@@ -10,7 +10,7 @@ namespace APE
 template <class INTTYPE, class DATATYPE> CNNFilter<INTTYPE, DATATYPE>::CNNFilter(int nOrder, int nShift, APE_VERSION Version)
 : m_nOrder(nOrder),
   m_nShift(nShift),
-  m_nOneShiftedByShift(static_cast<int>(1 << (m_nShift - 1))),
+  m_nOneShiftedByShift(1 << (m_nShift - 1)),
   m_Version(Version),
   m_rbInput(m_nOrder),
   m_rbDeltaM(m_nOrder)
