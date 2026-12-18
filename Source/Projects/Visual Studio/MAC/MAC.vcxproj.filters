@@ -239,6 +239,7 @@
     <None Include="..\..\..\MAC\res\MAC.rc2">
       <Filter>Resource Files</Filter>
     </None>
+    <None Include="packages.config" />
   </ItemGroup>
   <ItemGroup>
     <Media Include="..\..\..\MAC\res\Completion Sound.wav">

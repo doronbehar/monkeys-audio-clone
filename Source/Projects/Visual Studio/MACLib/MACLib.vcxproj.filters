@@ -363,4 +363,7 @@
     <Text Include="..\..\..\History.txt" />
     <Text Include="..\..\..\Credits.txt" />
   </ItemGroup>
+  <ItemGroup>
+    <None Include="packages.config" />
+  </ItemGroup>
 </Project>

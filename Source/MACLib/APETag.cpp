@@ -851,6 +851,11 @@ int CAPETag::SetFieldBinary(const str_utfn * pFieldName, const void * pFieldValu
 {
     if (!m_bAnalyzed) { Analyze(); }
     if (pFieldName == APE_NULL) return APE_ERROR_UNDEFINED;
+
+    // stop adding fields at some sanity-check level instead of going forever
+    if (m_nFields >= 4096)
+        return APE_ERROR_UNDEFINED;
+
     if (m_nFields >= m_nAllocatedFields)
     {
         const int nOriginalAllocatedFields = m_nAllocatedFields;
