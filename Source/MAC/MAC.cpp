@@ -158,7 +158,7 @@ CImageList * CMACApp::GetImageList(EImageList Image)
                 strImage = GetInstallPath() + _T("APE_Buttons.png");
             m_spbmpButtons.Assign(Gdiplus::Bitmap::FromFile(strImage));
         }
-        if ((m_spbmpButtons == APE_NULL) || (m_spbmpButtons->GetLastStatus() != Gdiplus::Ok))
+        if ((m_spbmpButtons == APE_NULL) || (m_spbmpButtons->GetLastStatus() != Gdiplus::Ok) || (m_spbmpButtons->GetHeight() <= 0))
             return APE_NULL;
 
         // build the image list
@@ -175,6 +175,7 @@ CImageList * CMACApp::GetImageList(EImageList Image)
         // setup drawing
         int nImages = static_cast<int>(m_spbmpButtons->GetWidth() / m_spbmpButtons->GetHeight());
         Gdiplus::Bitmap newBmp(nSizeImageList * nImages, nSizeImageList, PixelFormat32bppPARGB);
+        
         Gdiplus::Graphics graphics(&newBmp);
         graphics.SetInterpolationMode(Gdiplus::InterpolationMode::InterpolationModeHighQualityBicubic);
         graphics.SetSmoothingMode(Gdiplus::SmoothingModeAntiAlias);
@@ -195,7 +196,7 @@ CImageList * CMACApp::GetImageList(EImageList Image)
             COLORREF rgbMenuBackground = 0, rgbMenuHighlight = 0, rgbMenuText = 0, rgbMenuGrayText = 0, rgbMenuHighlightText = 0, rgbDivider = 0;
             GetMenuColors(rgbMenuBackground, rgbMenuHighlight, rgbMenuText, rgbMenuGrayText, rgbMenuHighlightText, rgbDivider);
 
-            Gdiplus::SolidBrush b(rgbMenuBackground);
+            Gdiplus::SolidBrush b(Gdiplus::Color(255, GetRValue(rgbMenuBackground), GetGValue(rgbMenuBackground), GetBValue(rgbMenuBackground)));
             graphics.FillRectangle(&b, 0, 0, TBB_COUNT * nSizeImageList, nSizeImageList);
         }
 
