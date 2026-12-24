@@ -312,10 +312,17 @@ inline int CUnBitArrayOld::DecodeValueNew(bool bCapOverflow)
 
     // plug through the string of 0's (the overflow)
     const uint32 nBitInitial = m_nCurrentBitIndex;
-    while (!(m_spBitArray[m_nCurrentBitIndex >> 5] & Powers_of_Two_Reversed[m_nCurrentBitIndex & 31])) {
+    while (!(m_spBitArray[m_nCurrentBitIndex >> 5] & Powers_of_Two_Reversed[m_nCurrentBitIndex & 31])) 
+    {
+        if (m_nCurrentBitIndex >= m_nBits)
+            APE_THROW(APE_ERROR_INVALID_INPUT_FILE);
         m_nCurrentBitIndex++;
     }
     m_nCurrentBitIndex++;
+
+    // check for invalid bit index
+    if (m_nCurrentBitIndex >= m_nBits)
+        APE_THROW(APE_ERROR_INVALID_INPUT_FILE);
 
     int nOverflow = static_cast<int>(m_nCurrentBitIndex - nBitInitial - 1);
 
@@ -327,6 +334,10 @@ inline int CUnBitArrayOld::DecodeValueNew(bool bCapOverflow)
             nOverflow -= 16;
         }
     }
+
+    // clip k
+    if (m_nK > 31)
+        m_nK = 31;
 
     // if k = 0, your done
     if (m_nK != 0)
@@ -359,10 +370,6 @@ inline int CUnBitArrayOld::DecodeValueNew(bool bCapOverflow)
 
     // update K_Sum
     m_nKSum += v - ((m_nKSum + 8) >> 4);
-
-    // clip k
-    if (m_nK > 31)
-        m_nK = 31;
 
     // update k
     if (m_nKSum < K_SUM_MIN_BOUNDARY[m_nK])
